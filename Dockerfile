@@ -1,8 +1,10 @@
-FROM node:18-slim
+FROM node:18-alpine3.19
 
 WORKDIR /usr/src/app
 
-COPY package.json ./
+COPY package.json yarn.lock ./
+# COPY package.json yarn.lock .yarnrc.yml ./
+# COPY .yarn ./.yarn
 
 RUN yarn
 
